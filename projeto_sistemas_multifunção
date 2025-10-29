@@ -1,0 +1,99 @@
+def somar(a, b):
+    return a + b
+
+def subtrair(a, b):
+    return a - b
+
+def multiplicar(a, b):
+    return a * b
+
+def dividir(a, b):
+    if b == 0:
+        return "Erro: divisão por zero!"
+    return a / b
+
+def menu_calculadora():
+    print("\n=== Calculadora ===")
+    print("1. Somar")
+    print("2. Subtrair")
+    print("3. Multiplicar")
+    print("4. Dividir")
+    print("0. Voltar ao menu principal")
+
+    while True:
+        opcao = input("\nEscolha uma opção: ")
+
+        if opcao == "0":
+            break
+        elif opcao in ["1", "2", "3", "4"]:
+            try:
+                a = float(input("Digite o primeiro número: "))
+                b = float(input("Digite o segundo número: "))
+                if opcao == "1":
+                    print(f"Resultado: {somar(a, b)}")
+                elif opcao == "2":
+                    print(f"Resultado: {subtrair(a, b)}")
+                elif opcao == "3":
+                    print(f"Resultado: {multiplicar(a, b)}")
+                elif opcao == "4":
+                    print(f"Resultado: {dividir(a, b)}")
+            except ValueError:
+                print("⚠️ Entrada inválida! Digite números válidos.")
+        else:
+            print("⚠️ Opção inválida, tente novamente.")
+agenda = []
+
+def adicionar_compromisso():
+    nome = input("Título do compromisso: ")
+    data = input("Data (DD/MM/AAAA): ")
+    hora = input("Hora (HH:MM): ")
+    descricao = input("Descrição: ")
+
+    compromisso = {"nome": nome, "data": data, "hora": hora, "descricao": descricao}
+    agenda.append(compromisso)
+    print("✅ Compromisso adicionado com sucesso!")
+
+def listar_compromissos():
+    if not agenda:
+        print("📭 Nenhum compromisso registrado.")
+        return
+    print("\n=== Agenda de Compromissos ===")
+    for i, c in enumerate(agenda, 1):
+        print(f"{i}. {c['nome']} — {c['data']} às {c['hora']}")
+        print(f"   Descrição: {c['descricao']}")
+        print("-" * 40)
+
+def remover_compromisso():
+    listar_compromissos()
+    if not agenda:
+        return
+    try:
+        indice = int(input("Digite o número do compromisso para remover: ")) - 1
+        if 0 <= indice < len(agenda):
+            removido = agenda.pop(indice)
+            print(f"🗑️ Compromisso '{removido['nome']}' removido.")
+        else:
+            print("⚠️ Número inválido.")
+    except ValueError:
+        print("⚠️ Entrada inválida.")
+
+def menu_agenda():
+    while True:
+        print("\n=== Menu da Agenda ===")
+        print("1. Adicionar compromisso")
+        print("2. Listar compromissos")
+        print("3. Remover compromisso")
+        print("0. Voltar ao menu principal")
+
+        opcao = input("\nEscolha uma opção: ")
+
+        if opcao == "1":
+            adicionar_compromisso()
+        elif opcao == "2":
+            listar_compromissos()
+        elif opcao == "3":
+            remover_compromisso()
+        elif opcao == "0":
+            break
+        else:
+            print("⚠️ Opção inválida, tente novamente.")
